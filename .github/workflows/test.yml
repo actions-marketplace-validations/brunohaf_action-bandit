@@ -9,7 +9,7 @@ jobs:
     name: runner / job summary rendering
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       # $GITHUB_STEP_SUMMARY is a fresh file per step, so the rendering is
       # asserted against the report directly rather than through the action.
       - name: render a known report
@@ -45,7 +45,7 @@ jobs:
     name: runner / action-bandit (github-check)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./
         with:
           github_token: ${{ secrets.github_token }}
@@ -58,7 +58,7 @@ jobs:
     name: runner / action-bandit (github-pr-check)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./
         with:
           github_token: ${{ secrets.github_token }}
@@ -71,7 +71,7 @@ jobs:
     name: runner / action-bandit (github-pr-review)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       - uses: ./
         id: review
         continue-on-error: true
@@ -89,7 +89,7 @@ jobs:
     name: runner / action-bandit (fail level)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
       # testdata/ has no Python, so the scan needs something to actually find.
       - run: printf 'import subprocess\nsubprocess.call("ls", shell=True)\n' > fail_level_fixture.py
 
@@ -131,7 +131,7 @@ jobs:
 #    name: runner / action-bandit (sarif)
 #    runs-on: ubuntu-latest
 #    steps:
-#      - uses: actions/checkout@v7
+#      - uses: actions/checkout@v7.0.1
 #      - uses: ./
 #        with:
 #          reporter: sarif
